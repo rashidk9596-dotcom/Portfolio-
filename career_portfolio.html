@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Rashid Kunnath - Career Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a1628;
+            --primary-accent: #2563eb;
+            --secondary-accent: #f97316;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --bg-card: #1e293b;
+            --border-color: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a2a42 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Section Container */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            color: var(--primary-accent);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-accent), var(--secondary-accent));
+            transform: translateX(-4px);
+            transition: transform 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-accent);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .experience-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .experience-card .company {
+            color: var(--primary-accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .position {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .duration {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .experience-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .experience-card li::before {
+            content: '▸';
+            color: var(--secondary-accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--primary-accent);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 0.3rem 0.3rem 0.3rem 0;
+            border: 1px solid var(--primary-accent);
+        }
+
+        /* Achievements Section */
+        .achievements-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .achievement-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .achievement-content h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-content p {
+            color: var(--text-secondary);
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            border-top: 3px solid var(--warning);
+        }
+
+        .education-item h3 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item .institution {
+            color: var(--primary-accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .education-item p {
+            color: var(--text-secondary);
+        }
+
+        /* Certifications */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .cert-badge:hover {
+            border-color: var(--secondary-accent);
+            transform: scale(1.05);
+        }
+
+        .cert-badge .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-badge h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.8);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .experience-card, .skill-category, .achievement-item {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .experience-card:nth-child(2) { animation-delay: 0.1s; }
+        .experience-card:nth-child(3) { animation-delay: 0.2s; }
+        .experience-card:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">MRK Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Mohammed Rashid Kunnath</h1>
+            <div class="subtitle">Retail & Operations Manager | CRM Specialist | Luxury Retail Expert</div>
+            <p>9+ years of progressive experience in luxury jewelry and premium electronics retail. Proven track record of exceeding revenue targets, optimizing store operations, and building high-performing teams. Available immediately for Store Manager, Retail Operations, or CRM roles in Dubai.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Download CV</button>
+                <button class="btn btn-secondary">Get in Touch</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">Professional Overview</p>
+        <div class="about-grid">
+            <div class="about-content">
+                <h3>Professional Journey</h3>
+                <p>With over 9 years of experience in retail operations and management, I have developed a comprehensive skill set across luxury jewelry, premium electronics, and CRM systems. My career is marked by consistent achievement, strategic thinking, and a commitment to operational excellence.</p>
+                
+                <h3>Core Expertise</h3>
+                <p>I specialize in retail operations management, sales strategy, customer relationship management, team leadership, and inventory control. My technical proficiency includes Microsoft Dynamics 365, POS systems, and advanced visual merchandising strategies.</p>
+                
+                <h3>Professional Philosophy</h3>
+                <p>I believe in data-driven decision making, continuous team development, and delivering exceptional customer experiences. My approach combines strategic planning with hands-on execution to achieve measurable, sustainable results.</p>
+            </div>
+            <div style="background: var(--bg-card); border-radius: 10px; padding: 2rem; border: 1px solid var(--border-color);">
+                <h3 style="color: var(--primary-accent); margin-bottom: 1.5rem;">Key Highlights</h3>
+                <ul style="list-style: none; color: var(--text-secondary);">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">9+ Years</strong> in Retail Operations
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">Best Performer</strong> 3 Consecutive Years
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">Multi-location</strong> Operations Experience
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">Team Leadership</strong> & Development
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">5 Languages</strong> Fluency
+                    </li>
+                    <li style="padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--success);">✓</span>
+                        <strong style="color: var(--text-primary);">Immediate Availability</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-subtitle">Career Progression & Key Roles</p>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <div class="company">iStore (Premium Apple Reseller)</div>
+                <div class="position">Store Manager / Operations Manager</div>
+                <div class="duration">Jun 2023 – Jun 2025 | India</div>
+                <ul>
+                    <li>Managed end-to-end store operations including sales, visual merchandising, and customer service for high-volume Apple premium reseller</li>
+                    <li>Drove consistent monthly revenue growth through targeted product promotions and team performance optimization</li>
+                    <li>Overhauled inventory control processes, reducing stock discrepancies and improving product availability</li>
+                    <li>Improved team conversion rates by embedding structured CRM usage into daily workflows</li>
+                    <li>Planned and executed promotional campaigns and in-store events, increasing footfall and customer engagement</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="company">Malabar Gold & Diamonds</div>
+                <div class="position">Store Manager</div>
+                <div class="duration">Oct 2014 – Dec 2022 | India</div>
+                <ul>
+                    <li>Led high-value retail operations for one of the world's largest jewelry brands across multiple store locations</li>
+                    <li>Consistently exceeded sales targets; awarded Best Performer for three consecutive years (2018–2020)</li>
+                    <li>Conducted operational and compliance audits across locations, ensuring brand standards and process excellence</li>
+                    <li>Trained and mentored staff on CRM systems, luxury sales techniques, and product knowledge</li>
+                    <li>Organized flagship customer engagement events and exhibitions, driving significant incremental revenue</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="company">Bafleh Jewelers</div>
+                <div class="position">Sales Executive</div>
+                <div class="duration">Jun 2016 – Oct 2016 | Dubai, UAE</div>
+                <ul>
+                    <li>Delivered premium customer service in a luxury retail environment, building strong client relationships</li>
+                    <li>Grew personal sales through consultative upselling and cross-selling, contributing to repeat business</li>
+                    <li>Developed expertise in luxury sales techniques and customer relationship management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <p class="section-subtitle">Technical & Professional Skills</p>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Retail Operations</h3>
+                <div>
+                    <span class="skill-tag">Operations Management</span>
+                    <span class="skill-tag">Store Management</span>
+                    <span class="skill-tag">Visual Merchandising</span>
+                    <span class="skill-tag">Inventory Control</span>
+                    <span class="skill-tag">Stock Loss Reduction</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Sales & Revenue</h3>
+                <div>
+                    <span class="skill-tag">Sales Strategy</span>
+                    <span class="skill-tag">Revenue Growth</span>
+                    <span class="skill-tag">KPI Tracking</span>
+                    <span class="skill-tag">Target Achievement</span>
+                    <span class="skill-tag">Team Conversion Rates</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Customer Management</h3>
+                <div>
+                    <span class="skill-tag">CRM Systems</span>
+                    <span class="skill-tag">Customer Engagement</span>
+                    <span class="skill-tag">Relationship Building</span>
+                    <span class="skill-tag">Campaign Execution</span>
+                    <span class="skill-tag">Event Planning</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Team Leadership</h3>
+                <div>
+                    <span class="skill-tag">Team Leadership</span>
+                    <span class="skill-tag">Staff Training</span>
+                    <span class="skill-tag">Performance Coaching</span>
+                    <span class="skill-tag">Talent Development</span>
+                    <span class="skill-tag">Team Building</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Technical Systems</h3>
+                <div>
+                    <span class="skill-tag">Microsoft Dynamics 365</span>
+                    <span class="skill-tag">POS Systems</span>
+                    <span class="skill-tag">MIS Reporting</span>
+                    <span class="skill-tag">Planogram</span>
+                    <span class="skill-tag">Data Analysis</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Languages</h3>
+                <div>
+                    <span class="skill-tag">English (Fluent)</span>
+                    <span class="skill-tag">Malayalam</span>
+                    <span class="skill-tag">Hindi</span>
+                    <span class="skill-tag">Tamil</span>
+                    <span class="skill-tag">Telugu</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section>
+        <h2 class="section-title">Key Metrics</h2>
+        <p class="section-subtitle">Quantifiable Achievements</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">9+</div>
+                <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">Best Performer Award</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Team Members Trained</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">↑30%</div>
+                <div class="stat-label">Avg. Conversion Rate Improvement</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <h2 class="section-title">Key Achievements</h2>
+        <p class="section-subtitle">Notable Accomplishments & Impact</p>
+        <div class="achievements-list">
+            <div class="achievement-item">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-content">
+                    <h3>Best Performer Recognition</h3>
+                    <p>Recognized as Best Performer for 3 consecutive years at Malabar Gold & Diamonds (2018–2020), demonstrating consistent excellence in sales, operations, and team leadership.</p>
+                </div>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon">📈</div>
+                <div class="achievement-content">
+                    <h3>Consistent Revenue Growth</h3>
+                    <p>Delivered consistent above-target revenue growth through disciplined sales strategy execution and team performance optimization across all management roles.</p>
+                </div>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon">👥</div>
+                <div class="achievement-content">
+                    <h3>Team Development & Conversion</h3>
+                    <p>Improved team productivity and conversion rates by 30% on average through structured coaching, CRM adoption programs, and performance management initiatives.</p>
+                </div>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon">📦</div>
+                <div class="achievement-content">
+                    <h3>Inventory Optimization</h3>
+                    <p>Significantly reduced stock loss and discrepancies by implementing rigorous inventory management protocols, improving product availability and cost control.</p>
+                </div>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon">🎯</div>
+                <div class="achievement-content">
+                    <h3>Multi-Location Operations</h3>
+                    <p>Successfully conducted operational and compliance audits across multiple store locations, ensuring brand standards and process excellence across all sites.</p>
+                </div>
+            </div>
+
+            <div class="achievement-item">
+                <div class="achievement-icon">🎪</div>
+                <div class="achievement-content">
+                    <h3>Event & Campaign Execution</h3>
+                    <p>Organized and executed flagship customer engagement events and exhibitions, driving significant incremental revenue and enhancing brand reputation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education & Certifications</h2>
+        <p class="section-subtitle">Formal Education & Professional Development</p>
+        
+        <h3 style="color: var(--primary-accent); margin: 2rem 0 1.5rem; font-size: 1.3rem;">Education</h3>
+        <div class="education-grid">
+            <div class="education-item">
+                <h3>MBA — Human Resource Management</h3>
+                <div class="institution">Bundelkhand University, India</div>
+                <p>Advanced degree in Human Resource Management, providing expertise in team development, organizational dynamics, and strategic HR management.</p>
+            </div>
+
+            <div class="education-item">
+                <h3>Bachelor of Commerce (B.Com)</h3>
+                <div class="institution">Bundelkhand University, India</div>
+                <p>Foundational business education covering accounting, economics, and business management principles.</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--primary-accent); margin: 3rem 0 1.5rem; font-size: 1.3rem;">Professional Certifications</h3>
+        <div class="certifications-grid">
+            <div class="cert-badge">
+                <div class="icon">💻</div>
+                <h4>Microsoft Dynamics 365</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Retail & Supply Chain</p>
+            </div>
+            <div class="cert-badge">
+                <div class="icon">🎓</div>
+                <h4>CRM Implementation</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Internal Lead Training</p>
+            </div>
+            <div class="cert-badge">
+                <div class="icon">🛒</div>
+                <h4>POS Systems</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Advanced Training</p>
+            </div>
+            <div class="cert-badge">
+                <div class="icon">🎨</div>
+                <h4>Planogram & Visual</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Merchandising Certification</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Let's Connect & Discuss Opportunities</p>
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 3rem; max-width: 600px; margin: 0 auto; text-align: center;">
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">I'm interested in hearing about new opportunities in retail operations management and CRM roles. Feel free to reach out!</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+                <div style="color: var(--text-secondary);">
+                    <p><strong style="color: var(--text-primary);">📍 Location:</strong> Dubai, UAE</p>
+                </div>
+                <div style="color: var(--text-secondary);">
+                    <p><strong style="color: var(--text-primary);">📞 Phone:</strong> +971 564 514 532</p>
+                </div>
+                <div style="color: var(--text-secondary);">
+                    <p><strong style="color: var(--text-primary);">📧 Email:</strong> rashidk9596@gmail.com</p>
+                </div>
+                <div style="color: var(--text-secondary);">
+                    <p><strong style="color: var(--text-primary);">⏰ Availability:</strong> Immediate</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary">Contact Me</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Email</a>
+            <a href="#">Phone</a>
+        </div>
+        <p>&copy; 2025 Mohammed Rashid Kunnath. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">Available for Store Manager, Retail Operations, and CRM roles in Dubai</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.experience-card, .skill-category, .achievement-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
